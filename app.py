@@ -30,7 +30,12 @@ app.secret_key = os.environ.get(
 
 if not firebase_admin._apps:
 
-    cred = credentials.Certificate("serviceAccountKey.json")
+    key_path = "/etc/secrets/serviceAccountKey.json"
+
+if not os.path.exists(key_path):
+    key_path = "serviceAccountKey.json"
+
+cred = credentials.Certificate(key_path)
 
     firebase_admin.initialize_app(cred, {
         "databaseURL":
