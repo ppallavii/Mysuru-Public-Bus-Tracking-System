@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mysuru Public Bus Tracking System</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+    <h1>MYSURU PUBLIC BUS TRACKING SYSTEM</h1>
+    <p>Track Your Bus. Save Your Time.</p>
+</header>
+
+<!-- NAVIGATION -->
+<nav>
+    <a href="/">Home</a>
+    <a href="/#search">Search Bus</a>
+    <a href="/#routes">Bus Routes</a>
+    <a href="/#about">About</a>
+    <a href="/driver">Driver GPS</a>
+    <a href="/live_map">Live Bus Tracking</a>
+    <a href="/eta">Arrival Time</a>
+    <a href="/admin">Admin Login</a>
+</nav>
+
+<div class="container">
+
+    <!-- HOME SECTION -->
+    <section id="home">
+        <h2>Welcome to Mysuru Public Bus Tracking System</h2>
+
+        <p>
+            This system helps passengers find buses, check routes,
+            view bus timings and track the live location of buses
+            in and around Mysuru.
+        </p>
+    </section>
+
+
+    <!-- SEARCH SECTION -->
+    <section id="search">
+
+        <h2>Search Your Bus</h2>
+
+        <form action="/search" method="GET">
+
+            <input type="text"
+                   name="source"
+                   placeholder="Enter Starting Point"
+                   required>
+
+            <input type="text"
+                   name="destination"
+                   placeholder="Enter Destination"
+                   required>
+
+            <button type="submit">Search Bus</button>
+
+        </form>
+
+    </section>
+
+
+    <!-- ROUTES SECTION -->
+    <section id="routes">
+
+        <h2>Available Bus Routes</h2>
+
+        <table border="1" width="100%">
+
+            <tr>
+                <th>Bus Number</th>
+                <th>Starting Point</th>
+                <th>Destination</th>
+            </tr>
+
+            <tr>
+                <td>101</td>
+                <td>Mysuru City Bus Stand</td>
+                <td>Hootagalli</td>
+            </tr>
+
+            <tr>
+                <td>102</td>
+                <td>Mysuru City Bus Stand</td>
+                <td>Vijayanagar</td>
+            </tr>
+
+            <tr>
+                <td>103</td>
+                <td>Mysuru City Bus Stand</td>
+                <td>Nanjangud</td>
+            </tr>
+
+            <tr>
+                <td>104</td>
+                <td>Mysuru City Bus Stand</td>
+                <td>Bannur</td>
+            </tr>
+
+        </table>
+
+    </section>
+
+
+    <!-- SERVICES SECTION -->
+    <section id="services">
+
+        <h2>Our Services</h2>
+
+        <div class="services">
+
+            <div class="card">
+                <h3>Bus Information</h3>
+                <p>View bus numbers, routes and timings.</p>
+            </div>
+
+            <div class="card">
+                <h3>Live GPS Tracking</h3>
+                <p>Track the current location of buses.</p>
+            </div>
+
+            <div class="card">
+                <h3>Route Management</h3>
+                <p>Find available routes and bus stops.</p>
+            </div>
+
+            <div class="card">
+                <h3>Arrival Time</h3>
+                <p>Check estimated bus arrival information.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- QUICK ACCESS -->
+    <section id="quick-access">
+
+        <h2>Quick Access</h2>
+
+        <p>
+            <a href="/driver">Open Driver GPS Tracking</a>
+        </p>
+
+        <p>
+            <a href="/live_map">Open Live Bus Tracking Map</a>
+        </p>
+
+        <p>
+            <a href="/eta">Check Estimated Bus Arrival Time</a>
+        </p>
+
+        <p>
+            <a href="/report_delay">Report Bus Delay</a>
+        </p>
+
+        <p>
+            <a href="/feedback">Submit Passenger Feedback</a>
+        </p>
+
+        <p>
+            <a href="/admin">Open Admin Dashboard</a>
+        </p>
+
+    </section>
+
+
+    <!-- ABOUT SECTION -->
+    <section id="about">
+
+        <h2>About Our Project</h2>
+
+        <p>
+            Mysuru Public Bus Tracking System is designed to
+            improve public transportation by providing bus
+            information, route details and GPS-based live tracking.
+            It helps passengers save time and travel conveniently.
+        </p>
+
+    </section>
+
+</div>
+
+
+<!-- FOOTER -->
+<footer>
+
+    <p>
+        Mysuru Public Bus Tracking System |
+        Department of Computer Science and Engineering |
+        2026-27
+    </p>
+
+</footer>
+
+</body>
+</html>

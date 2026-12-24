@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Bus</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header>
+    <h1>Mysuru Public Bus Tracking System</h1>
+    <h2>Edit Bus Details</h2>
+</header>
+
+<div class="container">
+
+    <form method="POST">
+
+        <input type="text" name="bus_number"
+        value="{{ bus.get('bus_number','') }}" required>
+
+        <input type="text" name="source"
+        value="{{ bus.get('source','') }}" required>
+
+        <input type="text" name="destination"
+        value="{{ bus.get('destination','') }}" required>
+
+        <input type="text" name="route"
+        value="{{ bus.get('route','') }}" required>
+
+        <input type="text" name="timing"
+        value="{{ bus.get('timing','') }}" required>
+
+        <button type="submit">Update Bus</button>
+
+    </form>
+
+    <a href="/admin">Back to Admin Dashboard</a>
+
+</div>
+
+</body>
+</html>

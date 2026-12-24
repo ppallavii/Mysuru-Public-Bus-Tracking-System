@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Search Bus - Mysuru</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header>
+    <h1>Mysuru Public Bus Tracking System</h1>
+    <h2>Search Bus</h2>
+</header>
+
+<div class="container">
+
+    <h2>Find Your Bus</h2>
+
+    <form action="/search" method="GET">
+
+        <input type="text" name="source"
+               placeholder="Starting Point" required>
+
+        <input type="text" name="destination"
+               placeholder="Destination" required>
+
+        <button type="submit">Search Bus</button>
+
+    </form>
+
+    {% if source and destination %}
+
+        <h2>Search Results</h2>
+
+        {% if buses %}
+
+            <table border="1">
+                <tr>
+                    <th>Bus Number</th>
+                    <th>Starting Point</th>
+                    <th>Destination</th>
+                    <th>Route</th>
+                    <th>Timing</th>
+                </tr>
+
+                {% for bus in buses %}
+                <tr>
+                    <td>{{ bus.bus_number }}</td>
+                    <td>{{ bus.source }}</td>
+                    <td>{{ bus.destination }}</td>
+                    <td>{{ bus.route }}</td>
+                    <td>{{ bus.timing }}</td>
+                </tr>
+                {% endfor %}
+
+            </table>
+
+        {% else %}
+
+            <p>No buses found for this route.</p>
+
+        {% endif %}
+
+    {% endif %}
+
+    <br>
+
+    <a href="/">Back to Home</a>
+
+</div>
+
+</body>
+</html>

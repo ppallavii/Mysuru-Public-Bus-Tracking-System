@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Driver GPS Tracking - Mysuru Bus</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header>
+    <h1>MYSURU PUBLIC BUS TRACKING SYSTEM</h1>
+    <h2>DRIVER GPS TRACKING</h2>
+    <p>Welcome, Driver {{ session_driver }}</p>
+</header>
+
+<nav>
+    <a href="/">Home</a>
+    <a href="/live_map">Live Bus Map</a>
+    <a href="/driver_logout">Logout</a>
+</nav>
+
+<div class="container" style="max-width:600px; text-align:center;">
+
+    <h2>Share Your Bus Location</h2>
+
+    <p>
+        Enter your bus number and start GPS tracking.
+        Your location will be shared with passengers.
+    </p>
+
+    <form id="gpsForm">
+
+        <input
+        type="hidden"
+        id="driver_id"
+        value="{{ session_driver }}">
+
+        <input
+        type="text"
+        id="bus_number"
+        placeholder="Enter Bus Number"
+        required>
+
+        <button type="button" onclick="startGPS()">
+            Start GPS
+        </button>
+
+        <button type="button"
+        onclick="stopGPS()"
+        style="background:#dc3545;">
+            Stop GPS
+        </button>
+
+    </form>
+
+    <hr>
+
+    <h3 id="status" style="color:red;">
+        GPS is currently OFF
+    </h3>
+
+    <p id="coordinates">
+        Waiting for GPS location...
+    </p>
+
+    <br>
+
+    <a href="/live_map">View Live Bus Map</a>
+
+</div>
+
+<footer>
+    <p>Mysuru Public Bus Tracking System</p>
+    <p>Department of CSE, CCE, Mysuru | 2026-27</p>
+</footer>
+
+
+<script>
+
+let gpsWatch = null;
+
+function startGPS() {
+
+    if (!navigator.geolocation) {
+
+        alert("GPS is not supported by this browser.");
+        return;
+
+    }
+
+    let driver = document.getElementById("driver_id").value;
+
+    let bus = document.getElementById("bus_number").value.trim();
+
+    if (!bus) {
+
+        alert("Please enter your bus number.");
+        return;
+
+    }
+
+    if (gpsWatch !== null) {
+
+        alert("GPS tracking is already running.");
+        return;
+
+    }
+
+    document.getElementById("status").innerHTML =
+        "Connecting to GPS...";
+
+    document.getElementById("status").style.color = "orange";
+
+    gpsWatch = navigator.geolocation.watchPosition(
+
+        async function(position) {
+
+            let latitude = position.coords.latitude;
+
+            let longitude = position.coords.longitude;
+
+            document.getElementById("coordinates").innerHTML =
+                "Latitude: " + latitude.toFixed(6) +
+                "<br>Longitude: " + longitude.toFixed(6);
+
+            try {
+
+                let response = await fetch("/update_location", {
+
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+
+                    body: JSON.stringify({
+
+                        bus_number: bus,
+
+                        latitude: latitude,
+
+                        longitude: longitude
+
+                    })
+
+                });
+
+                let result = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(result.error || "Location update failed");
+                }
+
+                document.getElementById("status").innerHTML =
+                    "GPS IS ON - Location Sharing Active";
+
+                document.getElementById("status").style.color =
+                    "green";
+
+            }
+
+            catch(error) {
+
+                document.getElementById("status").innerHTML =
+                    "Unable to update location";
+
+                document.getElementById("status").style.color =
+                    "red";
+
+                console.error(error);
+
+            }
+
+        },
+
+        function(error) {
+
+            gpsWatch = null;
+
+            document.getElementById("status").innerHTML =
+                "Unable to get GPS location. Check permission.";
+
+            document.getElementById("status").style.color =
+                "red";
+
+        },
+
+        {
+            enableHighAccuracy: true,
+            maximumAge: 0,
+            timeout: 15000
+        }
+
+    );
+
+}
+
+
+function stopGPS() {
+
+    if (gpsWatch !== null) {
+
+        navigator.geolocation.clearWatch(gpsWatch);
+
+        gpsWatch = null;
+
+    }
+
+    document.getElementById("status").innerHTML =
+        "GPS IS OFF";
+
+    document.getElementById("status").style.color =
+        "red";
+
+    document.getElementById("coordinates").innerHTML =
+        "Location sharing stopped.";
+
+}
+
+</script>
+
+</body>
+</html>

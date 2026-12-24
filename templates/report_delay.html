@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Report Bus Delay - Mysuru</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header>
+    <h1>Mysuru Public Bus Tracking System</h1>
+    <h2>Report Bus Delay</h2>
+</header>
+
+<div class="container">
+
+    <h2>Submit Delay Report</h2>
+
+    <form action="/report_delay" method="POST">
+
+        <input type="text"
+               name="bus_number"
+               placeholder="Enter Bus Number"
+               required>
+
+        <input type="number"
+               name="delay"
+               placeholder="Delay in Minutes"
+               min="1"
+               required>
+
+        <textarea name="reason"
+                  placeholder="Reason for Delay"
+                  required></textarea>
+
+        <button type="submit">Submit Report</button>
+
+    </form>
+
+    <br>
+
+    <a href="/">Back to Home</a>
+
+</div>
+
+</body>
+</html>

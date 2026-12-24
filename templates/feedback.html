@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Passenger Feedback - Mysuru</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header>
+    <h1>Mysuru Public Bus Tracking System</h1>
+    <h2>Passenger Feedback</h2>
+</header>
+
+<div class="container">
+
+    <h2>Share Your Feedback</h2>
+
+    <form action="/feedback" method="POST">
+
+        <input type="text"
+               name="name"
+               placeholder="Enter Your Name"
+               required>
+
+        <input type="text"
+               name="bus_number"
+               placeholder="Enter Bus Number"
+               required>
+
+        <label>Rate Our Service:</label>
+
+        <select name="rating" required>
+            <option value="">Select Rating</option>
+            <option value="5">Excellent - 5</option>
+            <option value="4">Very Good - 4</option>
+            <option value="3">Good - 3</option>
+            <option value="2">Average - 2</option>
+            <option value="1">Poor - 1</option>
+        </select>
+
+        <textarea name="comments"
+                  placeholder="Write Your Feedback"
+                  required></textarea>
+
+        <button type="submit">Submit Feedback</button>
+
+    </form>
+
+    <br>
+
+    <a href="/">Back to Home</a>
+
+</div>
+
+</body>
+</html>

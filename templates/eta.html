@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Bus Arrival Time - Mysuru</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header>
+    <h1>Mysuru Public Bus Tracking System</h1>
+    <h2>Estimated Time of Arrival</h2>
+</header>
+
+<div class="container">
+
+    <h2>Check Bus Arrival Time</h2>
+
+    <input type="text" id="bus_number"
+           placeholder="Enter Bus Number">
+
+    <input type="text" id="destination"
+           placeholder="Enter Destination">
+
+    <button onclick="checkETA()">Check Arrival Time</button>
+
+    <div id="result">
+        <p>Enter bus details to check arrival information.</p>
+    </div>
+
+    <br>
+
+    <a href="/">Back to Home</a>
+
+</div>
+
+<script>
+
+function checkETA() {
+
+    let bus = document.getElementById("bus_number").value.trim();
+    let destination = document.getElementById("destination").value.trim();
+
+    if (!bus || !destination) {
+        alert("Please enter bus number and destination");
+        return;
+    }
+
+    fetch("/calculate_eta/" + encodeURIComponent(bus) +
+          "?destination=" + encodeURIComponent(destination))
+
+    .then(response => response.json())
+
+    .then(data => {
+
+        if (data.error) {
+            document.getElementById("result").innerHTML =
+                "<p>" + data.error + "</p>";
+            return;
+        }
+
+        document.getElementById("result").innerHTML = `
+            <h3>Bus Arrival Details</h3>
+            <p>Bus Number: ${bus}</p>
+            <p>Destination: ${destination}</p>
+            <p>Distance: ${data.distance} km</p>
+            <p>Estimated Travel Time: ${data.time} minutes</p>
+            <p>Expected Arrival: ${data.arrival}</p>
+            <p>Status: ${data.status}</p>
+        `;
+
+    })
+
+    .catch(error => {
+        document.getElementById("result").innerHTML =
+            "Unable to calculate arrival time.";
+    });
+
+}
+
+</script>
+
+</body>
+</html>
