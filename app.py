@@ -28,18 +28,18 @@ app.secret_key = os.environ.get(
 # FIREBASE CONNECTION
 # ==========================================
 
-if not firebase_admin._apps:
+# FIREBASE CONNECTION
 
+if not firebase_admin._apps:
     key_path = "/etc/secrets/serviceAccountKey.json"
 
-if not os.path.exists(key_path):
-    key_path = "serviceAccountKey.json"
+    if not os.path.exists(key_path):
+        key_path = "serviceAccountKey.json"
 
-cred = credentials.Certificate(key_path)
+    cred = credentials.Certificate(key_path)
 
     firebase_admin.initialize_app(cred, {
-        "databaseURL":
-        "https://mysuru-public-bus-tracking-default-rtdb.asia-southeast1.firebasedatabase.app/"
+        "databaseURL": "https://mysuru-public-bus-tracking-default-rtdb.asia-southeast1.firebasedatabase.app/"
     })
 
 
